@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-material"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:paddingTop="8dp">
+
+        <!-- Header Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+            <!-- Profile Icon -->
+            <ImageView
+                android:id="@+id/profileIcon"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@drawable/user"
+                android:background="@drawable/profile_circle_bg_neon"
+                android:padding="8dp"
+                android:contentDescription="User profile" />
+
+            <!-- Welcome Message -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp">
+
+                <TextView
+                    android:id="@+id/welcomeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Good Morning, David!"
+                    android:textAppearance="@style/TextAppearance.CalorieChase.Title" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ready to rock?"
+                    android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <!-- Notification Icon -->
+            <ImageButton
+                android:id="@+id/notificationButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/round_button_bg_red"
+                android:src="@drawable/bell"
+                app:tint="?attr/neonRed"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="Notifications" />
+        </LinearLayout>
+
+        <!-- Weekly Calendar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:id="@+id/dayMon"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="@drawable/calendar_day_bg"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Monday">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mon"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnBackground" />
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/profile_circle_bg_neon" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dayTue"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="@drawable/calendar_day_bg"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Tuesday">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tue"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnBackground" />
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/profile_circle_bg_neon" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dayWed"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="@drawable/calendar_day_bg"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Wednesday">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Wed"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnBackground" />
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/profile_circle_bg_neon" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dayThu"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="@drawable/calendar_day_bg"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Thursday">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Thu"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnBackground" />
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/profile_circle_bg_neon" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dayFri"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="@drawable/calendar_day_bg"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Friday">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Fri"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnBackground" />
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/profile_circle_bg_neon" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/daySat"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="@drawable/calendar_day_bg_selected"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Saturday, selected">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sat"
+                    android:textSize="12sp"
+                    android:textColor="?attr/neonGreen" />
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/profile_circle_bg_neon" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/daySun"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="@drawable/calendar_day_bg"
+                android:contentDescription="Sunday">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sun"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnBackground" />
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/profile_circle_bg_neon" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Your Progress Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Your Progress"
+                android:textAppearance="@style/TextAppearance.CalorieChase.Title" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Running"
+                android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+                android:drawableEnd="@android:drawable/arrow_down_float"
+                android:drawablePadding="4dp" />
+        </LinearLayout>
+
+        <!-- Stats Cards Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <!-- Calorie Count Card -->
+            <androidx.cardview.widget.CardView
+                style="@style/Widget.CalorieChase.CardView"
+                android:layout_width="0dp"
+                android:layout_height="160dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/calorie"
+                        app:tint="?attr/neonGreen"
+                        android:contentDescription="Calorie icon" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Calorie Count"
+                        android:textSize="12sp"
+                        android:textColor="?attr/neonGreen"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/calorieCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="204"
+                        android:textSize="36sp"
+                        android:textStyle="bold"
+                        android:textColor="?attr/colorOnBackground" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kcal"
+                        android:textAppearance="@style/TextAppearance.CalorieChase.Body" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="↑ 0.79 vs previous week"
+                        android:textSize="10sp"
+                        android:textColor="?attr/neonGreen"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Step Counter Card -->
+            <androidx.cardview.widget.CardView
+                style="@style/Widget.CalorieChase.CardView"
+                android:layout_width="0dp"
+                android:layout_height="160dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/step"
+                        app:tint="?attr/neonGreen"
+                        android:contentDescription="Step icon" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Step Counter"
+                        android:textSize="12sp"
+                        android:textColor="?attr/neonGreen"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/stepCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="6,500"
+                        android:textSize="36sp"
+                        android:textStyle="bold"
+                        android:textColor="?attr/colorOnBackground" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Steps"
+                        android:textAppearance="@style/TextAppearance.CalorieChase.Body" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="↑ 1.2k vs previous week"
+                        android:textSize="10sp"
+                        android:textColor="?attr/neonGreen"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- Map Card -->
+        <androidx.cardview.widget.CardView
+            style="@style/Widget.CalorieChase.CardView.Map"
+            android:layout_width="match_parent"
+            android:layout_height="450dp"
+            android:layout_marginBottom="20dp">
+
+            <fragment
+                android:id="@+id/mapFragment"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Map showing running routes" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Play Now Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/playNowButton"
+            style="@style/Widget.CalorieChase.Button.Green"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="Play Now"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 3D Map Experiment Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/experiment3DButton"
+            style="@style/Widget.CalorieChase.Button.Orange"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="🎮 Try 3D Map Experiment"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+    </LinearLayout>
+</ScrollView>

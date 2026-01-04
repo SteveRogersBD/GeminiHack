@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Treasure Image -->
+    <ImageView
+        android:id="@+id/treasureImage"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginBottom="32dp"
+        android:src="@drawable/treasure"
+        android:scaleType="centerInside"
+        android:contentDescription="Treasure illustration" />
+
+    <!-- Heading -->
+    <TextView
+        android:id="@+id/headingText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Discover Hidden Treasures While You Run"
+        android:textAppearance="@style/TextAppearance.CalorieChase.Headline"
+        android:textColor="?attr/neonPurple"
+        android:gravity="center"
+        android:contentDescription="Treasure hunt feature heading" />
+
+</LinearLayout>

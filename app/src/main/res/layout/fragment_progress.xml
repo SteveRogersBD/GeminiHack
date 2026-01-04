@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/android:colorBackground"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Step Image -->
+    <ImageView
+        android:id="@+id/stepImage"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginBottom="32dp"
+        android:src="@drawable/step"
+        android:scaleType="centerInside"
+        android:contentDescription="Step tracking illustration" />
+
+    <!-- Heading -->
+    <TextView
+        android:id="@+id/headingText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Watch Your Fitness Goals Come Alive"
+        android:textAppearance="@style/TextAppearance.CalorieChase.Title"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"
+        android:contentDescription="Progress tracking feature heading" />
+
+    <!-- Stats Preview Container -->
+    <LinearLayout
+        android:id="@+id/statsPreviewContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- Steps Stat -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginEnd="24dp">
+
+            <ImageView
+                android:id="@+id/stepsIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/steps"
+                android:scaleType="centerInside"
+                android:contentDescription="Steps icon" />
+
+            <TextView
+                android:id="@+id/stepsLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Steps"
+                android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+                android:textColor="?attr/neonBlue"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Calories Stat -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginEnd="24dp">
+
+            <ImageView
+                android:id="@+id/caloriesIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/calorie"
+                android:scaleType="centerInside"
+                android:contentDescription="Calories icon" />
+
+            <TextView
+                android:id="@+id/caloriesLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calories"
+                android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+                android:textColor="?attr/neonOrange"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Distance Stat -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/distanceIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/distance"
+                android:scaleType="centerInside"
+                android:contentDescription="Distance icon" />
+
+            <TextView
+                android:id="@+id/distanceLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Distance"
+                android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+                android:textColor="?attr/neonRed"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

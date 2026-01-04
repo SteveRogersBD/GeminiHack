@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Dark Theme Colors - Updated for darker gradient with bluish tint -->
+    <color name="dark_bg">#0a0a0a</color>
+    <color name="dark_surface">#0d1117</color>
+    <color name="dark_card">#161b22</color>
+    <color name="dark_card_elevated">#1f2937</color>
+    <color name="dark_blue_tint">#0f1419</color>
+    
+    <!-- Neon Colors -->
+    <color name="neon_orange">#FF6B35</color>
+    <color name="neon_red">#FF0055</color>
+    <color name="neon_green">#00FF88</color>
+    <color name="neon_blue">#00D9FF</color>
+    <color name="neon_purple">#B537F2</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#9E9E9E</color>
+    <color name="text_tertiary">#666666</color>
+    
+    <color name="purple_500">#B537F2</color>
+    <color name="teal_200">#00D9FF</color>
+    <color name="gray">#757575</color>
+</resources>

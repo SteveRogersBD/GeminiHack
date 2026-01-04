@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/android:colorBackground"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- CalorieChase Logo -->
+    <TextView
+        android:id="@+id/logoText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CalorieChase"
+        android:textAppearance="@style/TextAppearance.CalorieChase.Headline"
+        android:textColor="?attr/neonOrange"
+        android:contentDescription="CalorieChase logo" />
+
+    <!-- Runner Image -->
+    <ImageView
+        android:id="@+id/runnerImage"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="32dp"
+        android:src="@drawable/runner"
+        android:scaleType="centerInside"
+        android:contentDescription="Runner illustration" />
+
+    <!-- Tagline -->
+    <TextView
+        android:id="@+id/taglineText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Burn the calorie, chase the fat."
+        android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+        android:gravity="center"
+        android:contentDescription="App tagline" />
+
+</LinearLayout>

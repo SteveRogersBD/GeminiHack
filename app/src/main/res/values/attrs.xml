@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Custom theme attributes for neon colors -->
+    <attr name="neonOrange" format="color" />
+    <attr name="neonRed" format="color" />
+    <attr name="neonGreen" format="color" />
+    <attr name="neonBlue" format="color" />
+    <attr name="neonPurple" format="color" />
+</resources>

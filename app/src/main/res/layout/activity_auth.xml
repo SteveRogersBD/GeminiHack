@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-material"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
+
+        <!-- Logo/App Name -->
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/running"
+            android:background="@drawable/profile_circle_bg_neon"
+            android:padding="16dp"
+            android:contentDescription="CalorieChase Logo"
+            android:layout_marginTop="40dp"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CalorieChase"
+            android:textAppearance="@style/TextAppearance.CalorieChase.Headline"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/subtitleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Start your fitness journey"
+            android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+            android:layout_marginBottom="40dp" />
+
+        <!-- Form Card -->
+        <androidx.cardview.widget.CardView
+            style="@style/Widget.CalorieChase.CardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- Tab Switcher -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="24dp">
+
+                    <TextView
+                        android:id="@+id/loginTab"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Login"
+                        android:textAppearance="@style/TextAppearance.CalorieChase.Title"
+                        android:textColor="?attr/neonGreen"
+                        android:gravity="center"
+                        android:padding="12dp"
+                        android:background="@drawable/calendar_day_bg_selected"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <TextView
+                        android:id="@+id/registerTab"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Register"
+                        android:textAppearance="@style/TextAppearance.CalorieChase.Title"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:gravity="center"
+                        android:padding="12dp"
+                        android:background="@drawable/calendar_day_bg"
+                        android:layout_marginStart="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <!-- Username Field (Register only) -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/usernameLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Username"
+                    android:visibility="gone"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="?attr/neonBlue"
+                    app:hintTextColor="?attr/neonBlue"
+                    app:startIconDrawable="@drawable/user"
+                    app:startIconTint="?attr/neonBlue"
+                    android:layout_marginBottom="16dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/usernameEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:textColor="?attr/colorOnBackground" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Email Field -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/emailLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Email"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="?attr/neonBlue"
+                    app:hintTextColor="?attr/neonBlue"
+                    app:startIconDrawable="@android:drawable/ic_dialog_email"
+                    app:startIconTint="?attr/neonBlue"
+                    android:layout_marginBottom="16dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/emailEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:textColor="?attr/colorOnBackground" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Password Field -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/passwordLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Password"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="?attr/neonBlue"
+                    app:hintTextColor="?attr/neonBlue"
+                    app:startIconDrawable="@android:drawable/ic_lock_lock"
+                    app:startIconTint="?attr/neonBlue"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="?attr/neonBlue"
+                    android:layout_marginBottom="8dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/passwordEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:textColor="?attr/colorOnBackground" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Forgot Password (Login only) -->
+                <TextView
+                    android:id="@+id/forgotPasswordText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Forgot Password?"
+                    android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+                    android:textColor="?attr/neonOrange"
+                    android:layout_gravity="end"
+                    android:padding="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- Submit Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/submitButton"
+                    style="@style/Widget.CalorieChase.Button.Green"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:text="Login"
+                    android:textAppearance="@style/TextAppearance.CalorieChase.Title" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Social Login Options -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Or continue with"
+            android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <ImageButton
+                android:id="@+id/googleButton"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/round_button_bg"
+                android:src="@drawable/google"
+                android:padding="14dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="Sign in with Google"
+                android:layout_marginEnd="12dp" />
+
+            <ImageButton
+                android:id="@+id/facebookButton"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/round_button_bg"
+                android:src="@android:drawable/ic_menu_share"
+                app:tint="?attr/neonBlue"
+                android:contentDescription="Sign in with Facebook"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <!-- Terms and Privacy -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="By continuing, you agree to our Terms of Service and Privacy Policy"
+            android:textAppearance="@style/TextAppearance.CalorieChase.Body"
+            android:gravity="center"
+            android:layout_marginTop="16dp" />
+
+    </LinearLayout>
+</ScrollView>
