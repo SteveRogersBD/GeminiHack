@@ -64,10 +64,69 @@ class AgentState(TypedDict):
     # --- 6. Final Output (Post-Processing) ---
     final_stats: Optional[GameStats]
 
+llm = ChatGoogleGenerativeAI(model="gemini-3-flash-preview")
+
+class SearchStrategy(BaseModel):
+    search_query: str = Field(description="The specific search term for the Google Places API, e.g. 'scenic park' or 'historic monument'")
+    search_radius_meters: int = Field(description="The radius to search for landmarks. Should be roughly 1/3 of the total target distance.")
+    landmark_type: str = Field(description="The category of place to verify, e.g. 'park', 'gym', 'cafe'")
+    route_type: Literal["loop", "out_and_back", "point_to_point"] = Field(description="Best route style based on prompt")
+
+# Create the structured LLM
+intent_llm = llm.with_structured_output(SearchStrategy)
+
+def determine_search_strategy(state: AgentState):
+    """
+    Node 1: Intent Interpretation
+    Decides WHAT to look for and WHERE to look based on the user's vibe and distance.
+    """
+    request = state["request"]
+    
+    system_prompt = """You are an expert running route planner. 
+    Your goal is to interpret the user's intent and design a search strategy.
+    
+    1. Analyze the User's "Vibe" (scenic, urban, trail, fast).
+    2. Calculate a search radius roughly 1/3 of their total target distance. 
+       - Example: If 5km run -> search 1500m radius.
+       - If 10km run -> search 3000m radius.
+    3. Generate a specific Google Places search query to find the best anchor point.
+    4. Decide purely on the keywords if the user wants a loop or out-and-back run.
+    """
+    
+    human_input = f"""
+    User Prompt: "{request['user_prompt']}"
+    Target Distance: {request['target_distance_km']} km
+    """
+    
+    # Invoke the structured LLM
+    strategy: SearchStrategy = intent_llm.invoke([
+        SystemMessage(content=system_prompt),
+        HumanMessage(content=human_input)
+    ])
+    
+    # Update state
+    return {
+        "search_keywords": [strategy.search_query], # We listify it for flexibility later
+        "search_radius_meters": strategy.search_radius_meters,
+        "route_type": strategy.route_type
+    }
+
+#node 2
+def find_places(state: AgentState):
+    print("Finding places...")
+    request = state["request"]
+    strategy_query = state["search_keywords"][0]
+    return {"candidate_landmarks": []}
+
+# Start of Agent definition
+graph_builder = StateGraph(AgentState)
+
+graph_builder.add_node("determine_search_strategy", determine_search_strategy)
+graph_builder.add_node("find_places", find_places)
 
 
-#start of agent
-graph = StateGraph(AgentState)
+graph_builder.add_edge(START, "determine_search_strategy")
+graph_builder.add_edge("find_places","determine_search_strategy")
 
 
 
