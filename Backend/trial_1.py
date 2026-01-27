@@ -1,5 +1,9 @@
 import json
 import os
+from dotenv import load_dotenv
+
+# Load properly from the .env file, forcing override of system variables
+load_dotenv(override=True)
 from langgraph.constants import START
 from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated, final, List, Literal, Optional
@@ -89,7 +93,9 @@ def determine_search_strategy(state: AgentState):
     2. Calculate a search radius roughly 1/3 of their total target distance. 
        - Example: If 5km run -> search 1500m radius.
        - If 10km run -> search 3000m radius.
-    3. Generate a specific Google Places search query to find the best anchor point.
+    3. Generate a SHORT, BROAD Google Places search query (max 2-3 words). 
+       - BAD: 'scenic park with viewpoint and elevation'
+       - GOOD: 'Park', 'Hiking Trail', 'Scenic Point'
     4. Decide purely on the keywords if the user wants a loop or out-and-back run.
     """
     
@@ -113,10 +119,60 @@ def determine_search_strategy(state: AgentState):
 
 #node 2
 def find_places(state: AgentState):
-    print("Finding places...")
+    print("Finding places (New API)...")
     request = state["request"]
     strategy_query = state["search_keywords"][0]
-    return {"candidate_landmarks": []}
+    radius = state["search_radius_meters"]
+
+    # Endpoint for the New Places API (v1)
+    url = "https://places.googleapis.com/v1/places:searchText"
+    
+    # Headers require the FieldMask
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": os.environ["GEMINI_API_KEY"], 
+        "X-Goog-FieldMask": "places.displayName,places.location,places.id,places.types"
+    }
+
+    # New API uses a JSON body (POST), not query params
+    payload = {
+        "textQuery": strategy_query,
+        "locationBias": {
+            "circle": {
+                "center": {
+                    "latitude": request['start_lat'],
+                    "longitude": request['start_lng']
+                },
+                "radius": radius
+            }
+        },
+        "maxResultCount": 3
+    }
+
+    response = requests.post(url, headers=headers, json=payload)
+    data = response.json()
+    
+    results = data.get("places", [])
+    if not results:
+        print(f"DEBUG: New Places API returned 0 results. Full response: {data}")
+
+    # Transform API results into our clean Waypoint objects
+    landmarks: List[Waypoint] = []
+    
+    for place in results:
+        landmarks.append({
+            "name": place.get("displayName", {}).get("text", "Unknown"),
+            "lat": place["location"]["latitude"],
+            "lng": place["location"]["longitude"],
+            "place_id": place["id"],
+            "type": place.get("types", ["unknown"])[0] 
+        })
+
+    print(f"Found {len(landmarks)} landmarks for '{strategy_query}' within {radius}m")
+    
+    return {
+        "candidate_landmarks": landmarks
+    }
 
 # Start of Agent definition
 graph_builder = StateGraph(AgentState)
@@ -126,7 +182,36 @@ graph_builder.add_node("find_places", find_places)
 
 
 graph_builder.add_edge(START, "determine_search_strategy")
-graph_builder.add_edge("find_places","determine_search_strategy")
+graph_builder.add_edge("determine_search_strategy", "find_places")
+graph_builder.add_edge("find_places", END)
+
+workflow = graph_builder.compile()
+
+if __name__ == "__main__":
+    # Test Data: A user in San Francisco wants a 5km run
+    initial_state = {
+        "request": {
+            "start_lat": 37.7749,
+            "start_lng": -122.4194,
+            "target_distance_km": 5.0,
+            "user_prompt": "I want a scenic run near a park with some elevation if possible",
+            "user_weight_kg": 70,
+            "user_height_cm": 175
+        },
+        "retry_count": 0,
+        "is_satisfactory": False
+    }
+
+    try:
+        final_state = workflow.invoke(initial_state)
+        print("\n--- FINAL STATE ---")
+        print(f"Strategy: {final_state['search_keywords']} (Radius: {final_state['search_radius_meters']}m)")
+        print(f"Found {len(final_state['candidate_landmarks'])} landmarks:")
+        for lm in final_state['candidate_landmarks']:
+            print(f" - {lm['name']} ({lm['type']})")
+    except Exception as e:
+        print(f"Workflow failed: {e}")
+
 
 
 

@@ -1,5 +1,6 @@
 import json
 import os
+from dotenv import load_dotenv
 from langgraph.constants import START
 from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated, final
@@ -22,6 +23,7 @@ class Video(TypedDict):
     transcript: list[str]
     recipe: Recipe
 
+load_dotenv(override=True)
 
 llm = ChatGoogleGenerativeAI(model="gemini-3-flash-preview")
 
